@@ -1,0 +1,2584 @@
+{
+  "paths": {
+    "/api/platform/workorder/v1/sync/snapshots": {
+      "post": {
+        "operationId": "SyncCreateSnapshot",
+        "summary": "建立固定授权工单快照",
+        "description": "采用当前认证主体及 scope，不接收客户端主体/站点过滤。expectedGrantVersion 必须与当前授权一致。恢复锚点同授权且可验证时，按持久创建证明补候选；否则明确重建基线。继承合并主规范的认证要求，禁止匿名。 Cookie 会话必须同时通过 core 定义的 Origin 和 CSRF 校验；这是会话防护，不替代业务授权。Bearer 会话按 core 规则校验。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncSnapshotRequest"
+              },
+              "examples": {
+                "initial": {
+                  "summary": "首次登录建立基线",
+                  "value": {
+                    "mode": "INITIAL",
+                    "expectedGrantVersion": 7,
+                    "recoveryAnchor": null,
+                    "pageSize": 2
+                  }
+                },
+                "expiredRecovery": {
+                  "summary": "变更过期后使用原锚点恢复",
+                  "value": {
+                    "mode": "RECOVER",
+                    "expectedGrantVersion": 7,
+                    "recoveryAnchor": "opaque.anchor.last.committed",
+                    "pageSize": 2
+                  }
+                },
+                "missingAnchor": {
+                  "summary": "恢复时本机锚点缺失",
+                  "value": {
+                    "mode": "RECOVER",
+                    "expectedGrantVersion": 7,
+                    "recoveryAnchor": null,
+                    "pageSize": 2
+                  }
+                },
+                "grantExpansion": {
+                  "summary": "扩大授权后按新授权版本重建",
+                  "value": {
+                    "mode": "RECOVER",
+                    "expectedGrantVersion": 8,
+                    "recoveryAnchor": "opaque.anchor.old.grant",
+                    "pageSize": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SyncSnapshotCreated"
+          },
+          "400": {
+            "$ref": "#/components/responses/SyncBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SyncUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SyncForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SyncGrantChanged"
+          },
+          "410": {
+            "$ref": "#/components/responses/SyncGone"
+          },
+          "422": {
+            "$ref": "#/components/responses/SyncValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/SyncRateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/SyncUnavailable"
+          }
+        },
+        "security": [
+          {
+            "WorkOrderBearer": []
+          },
+          {
+            "WorkOrderCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CoreScope"
+          },
+          {
+            "$ref": "#/components/parameters/CoreOriginHeader"
+          },
+          {
+            "$ref": "#/components/parameters/CoreCsrfHeader"
+          }
+        ]
+      }
+    },
+    "/api/platform/workorder/v1/sync/snapshots/{id}": {
+      "get": {
+        "operationId": "SyncGetSnapshotPage",
+        "summary": "读取固定快照页",
+        "description": "每页重新核实认证及当前授权版本。pageToken 与路径 id、主体、范围不匹配拒绝；授权变化整体返回 409。不得混入更新后的工单内容。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CoreScope"
+          },
+          {
+            "$ref": "#/components/parameters/SyncSnapshotId"
+          },
+          {
+            "$ref": "#/components/parameters/SyncPageTokenParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SyncSnapshotPage"
+          },
+          "400": {
+            "$ref": "#/components/responses/SyncBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SyncUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SyncForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SyncGrantChanged"
+          },
+          "410": {
+            "$ref": "#/components/responses/SyncGone"
+          },
+          "422": {
+            "$ref": "#/components/responses/SyncValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/SyncRateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/SyncUnavailable"
+          },
+          "404": {
+            "$ref": "#/components/responses/SyncSnapshotNotFound"
+          }
+        },
+        "security": [
+          {
+            "WorkOrderBearer": []
+          },
+          {
+            "WorkOrderCookie": []
+          }
+        ]
+      }
+    },
+    "/api/platform/workorder/v1/changes": {
+      "get": {
+        "operationId": "SyncGetChanges",
+        "summary": "读取固定提交上界内的增量页",
+        "description": "cursor 原样回传。首次省略 upperCursor 固定上界和窗口；后续传 nextCursor 与同一 upperCursor。按服务端提交序扫描后授权过滤，不可见记录也推进游标；仅 ORDER_CREATED 是新单候选来源。继承主规范认证，不开放匿名。",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CoreScope"
+          },
+          {
+            "$ref": "#/components/parameters/SyncCursorParameter"
+          },
+          {
+            "$ref": "#/components/parameters/SyncUpperCursorParameter"
+          },
+          {
+            "$ref": "#/components/parameters/SyncExpectedGrantVersion"
+          },
+          {
+            "$ref": "#/components/parameters/SyncPageSizeParameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SyncChangesPage"
+          },
+          "400": {
+            "$ref": "#/components/responses/SyncBadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/SyncUnauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/SyncForbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/SyncGrantChanged"
+          },
+          "410": {
+            "$ref": "#/components/responses/SyncGone"
+          },
+          "422": {
+            "$ref": "#/components/responses/SyncValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/SyncRateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/SyncUnavailable"
+          }
+        },
+        "security": [
+          {
+            "WorkOrderBearer": []
+          },
+          {
+            "WorkOrderCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SyncCursor": {
+        "type": "string",
+        "minLength": 1,
+        "description": "服务端签名或服务端可验证的不透明位置令牌，绑定主体、范围、授权版本和流。仅服务端按提交序比较；客户端不得解码、转 Number/Long、排序或生成。upperCursor 另绑定固定窗口。"
+      },
+      "SyncRecoveryAnchor": {
+        "type": "string",
+        "minLength": 1,
+        "description": "不透明恢复锚点，绑定主体、范围、授权版本、流和已扫描提交位置；真实性和有效期独立于 changes 保留期验证。不得当作登录凭据或自行解析。"
+      },
+      "SyncPageToken": {
+        "type": "string",
+        "minLength": 1,
+        "description": "绑定快照、主体、授权版本、固定页大小与下一页位置的不透明令牌；不得生成或混用。"
+      },
+      "SyncCount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "SyncPageSize": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "实际默认和上限来自 capabilities；此最大值仅为跨语言安全整数边界，非业务上限。"
+      },
+      "SyncStation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "SyncCheckPoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "SyncProblem": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "SyncAssignee": {
+        "type": "object",
+        "properties": {
+          "personKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "personKey",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "SyncQueryScope": {
+        "type": "object",
+        "properties": {
+          "stationIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "uniqueItems": true
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "ASSIGNED_TO_SUBJECT",
+              "AUTHORIZED_SCOPE"
+            ]
+          }
+        },
+        "required": [
+          "stationIds",
+          "visibility"
+        ],
+        "additionalProperties": false,
+        "description": "服务端从当前会话推导的完整查询范围，不接受客户端过滤范围；空 stationIds 表示没有可见站点。"
+      },
+      "SyncWorkOrderProjection": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "orderNo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scopeId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "station": {
+            "$ref": "#/components/schemas/SyncStation"
+          },
+          "checkPoint": {
+            "$ref": "#/components/schemas/SyncCheckPoint"
+          },
+          "problem": {
+            "$ref": "#/components/schemas/SyncProblem"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "PROCESSING",
+              "COMPLETED"
+            ]
+          },
+          "resultType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "HANDLED",
+                  "NO_ANOMALY",
+                  "PARTS_REQUIRED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "evidenceVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "reviewVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "assignee": {
+            "$ref": "#/components/schemas/SyncAssignee"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UtcTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UtcTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allowedActions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "orderNo",
+          "scopeId",
+          "station",
+          "checkPoint",
+          "problem",
+          "status",
+          "resultType",
+          "version",
+          "evidenceVersion",
+          "reviewVersion",
+          "assignee",
+          "createdAt",
+          "startedAt",
+          "completedAt",
+          "allowedActions"
+        ],
+        "additionalProperties": false,
+        "description": "同步固定投影，用于列表缓存与详情失效判断；不是完整详情，不能覆盖独立详情缓存或本机草稿。允许动作字符串由共同契约定义，未知动作不显示为可执行。",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "COMPLETED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "resultType": {
+                  "type": "string",
+                  "enum": [
+                    "HANDLED",
+                    "NO_ANOMALY",
+                    "PARTS_REQUIRED"
+                  ]
+                },
+                "completedAt": {
+                  "$ref": "#/components/schemas/UtcTime"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "resultType": {
+                  "type": "null"
+                },
+                "completedAt": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PENDING"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "startedAt": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PROCESSING"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "startedAt": {
+                  "$ref": "#/components/schemas/UtcTime"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "SyncRecoveredCreationCandidate": {
+        "type": "object",
+        "properties": {
+          "workOrderId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "creationEventId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "eventType": {
+            "type": "string",
+            "const": "ORDER_CREATED"
+          },
+          "proofSource": {
+            "type": "string",
+            "const": "RECOVERY_ANCHOR"
+          }
+        },
+        "required": [
+          "workOrderId",
+          "creationEventId",
+          "eventType",
+          "proofSource"
+        ],
+        "additionalProperties": false,
+        "description": "原 ORDER_CREATED 事件的可核实投影，不是新造事件。服务端证明创建提交位置落在原锚点之后、当前快照基线以内，授权版本及流一致，快照时仍未完成；展示前仍须逐 ID 查询。"
+      },
+      "SyncSnapshotRow": {
+        "type": "object",
+        "properties": {
+          "workOrder": {
+            "$ref": "#/components/schemas/SyncWorkOrderProjection"
+          },
+          "creationCandidate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecoveredCreationCandidate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "workOrder",
+          "creationCandidate"
+        ],
+        "additionalProperties": false
+      },
+      "SyncRecoveryDecision": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "INITIAL_BASELINE",
+              "RECOVERED_SAME_GRANT",
+              "AUTHORIZATION_REBASELINED",
+              "UNPROVEN_BASELINE"
+            ]
+          },
+          "reasonCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUTHORIZATION_CHANGED",
+                  "ANCHOR_MISSING",
+                  "ANCHOR_EXPIRED",
+                  "ANCHOR_UNVERIFIABLE",
+                  "STREAM_REPLACED",
+                  "CREATION_PROOF_UNAVAILABLE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidateCount": {
+            "$ref": "#/components/schemas/SyncCount"
+          }
+        },
+        "required": [
+          "state",
+          "reasonCode",
+          "candidateCount"
+        ],
+        "additionalProperties": false,
+        "description": "candidateCount 是整个固定快照内的恢复候选总数。首次、授权重建、无证明重建均不产生恢复候选；同授权恢复才允许候选。",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "INITIAL_BASELINE",
+                    "RECOVERED_SAME_GRANT"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reasonCode": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "AUTHORIZATION_REBASELINED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reasonCode": {
+                  "const": "AUTHORIZATION_CHANGED"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "UNPROVEN_BASELINE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reasonCode": {
+                  "enum": [
+                    "ANCHOR_MISSING",
+                    "ANCHOR_EXPIRED",
+                    "ANCHOR_UNVERIFIABLE",
+                    "STREAM_REPLACED",
+                    "CREATION_PROOF_UNAVAILABLE"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "INITIAL_BASELINE",
+                    "AUTHORIZATION_REBASELINED",
+                    "UNPROVEN_BASELINE"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "candidateCount": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "SyncSnapshotRequest": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "INITIAL",
+              "RECOVER"
+            ]
+          },
+          "expectedGrantVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "recoveryAnchor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncRecoveryAnchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pageSize": {
+            "$ref": "#/components/schemas/SyncPageSize"
+          }
+        },
+        "required": [
+          "mode",
+          "expectedGrantVersion",
+          "recoveryAnchor"
+        ],
+        "additionalProperties": false,
+        "description": "INITIAL 只建立新客户端基线且 recoveryAnchor 必须为 null；已有同步状态恢复用 RECOVER，锚点缺失也传 null，由服务端明确返回无证明重建。",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "INITIAL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "recoveryAnchor": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "SyncSnapshotPageData": {
+        "type": "object",
+        "properties": {
+          "snapshotId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "scopeId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "subjectId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "grantVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "streamId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "queryScope": {
+            "$ref": "#/components/schemas/SyncQueryScope"
+          },
+          "asOf": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "serverTime": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "baseCursor": {
+            "$ref": "#/components/schemas/SyncCursor"
+          },
+          "recoveryAnchor": {
+            "$ref": "#/components/schemas/SyncRecoveryAnchor"
+          },
+          "recoveryAnchorExpiresAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "recovery": {
+            "$ref": "#/components/schemas/SyncRecoveryDecision"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SyncSnapshotRow"
+            }
+          },
+          "totalCount": {
+            "$ref": "#/components/schemas/SyncCount"
+          },
+          "pageSize": {
+            "$ref": "#/components/schemas/SyncPageSize"
+          },
+          "nextPageToken": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPageToken"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "snapshotId",
+          "scopeId",
+          "subjectId",
+          "grantVersion",
+          "streamId",
+          "queryScope",
+          "asOf",
+          "serverTime",
+          "expiresAt",
+          "baseCursor",
+          "recoveryAnchor",
+          "recoveryAnchorExpiresAt",
+          "recovery",
+          "rows",
+          "totalCount",
+          "pageSize",
+          "nextPageToken"
+        ],
+        "additionalProperties": false,
+        "description": "POST 直接返回第一页；后续 GET 返回相同结构。除 serverTime 和当前分页 rows/nextPageToken 外，其余内容固定；快照不包含变化中的实时查询。"
+      },
+      "SyncChange": {
+        "type": "object",
+        "properties": {
+          "changeId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/SyncCursor"
+          },
+          "entityId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "entityType": {
+            "type": "string",
+            "const": "WORK_ORDER"
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "ORDER_CREATED",
+              "ORDER_UPDATED",
+              "EVIDENCE_APPENDED",
+              "REVIEW_ADDED"
+            ]
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "stationId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "occurredAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "workOrder": {
+            "$ref": "#/components/schemas/SyncWorkOrderProjection"
+          }
+        },
+        "required": [
+          "changeId",
+          "revision",
+          "entityId",
+          "entityType",
+          "eventType",
+          "version",
+          "stationId",
+          "occurredAt",
+          "workOrder"
+        ],
+        "additionalProperties": false,
+        "description": "按服务端提交顺序返回。revision 是不透明字符串；version 是 JS 安全整数。workOrder 是本事件提交后的持久投影，不是处理查询时再次读取的最新记录。ORDER_CREATED 的 changeId 是永久创建事件标识。"
+      },
+      "SyncChangesData": {
+        "type": "object",
+        "properties": {
+          "scopeId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "subjectId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "grantVersion": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "streamId": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "queryScope": {
+            "$ref": "#/components/schemas/SyncQueryScope"
+          },
+          "fromCursor": {
+            "$ref": "#/components/schemas/SyncCursor"
+          },
+          "nextCursor": {
+            "$ref": "#/components/schemas/SyncCursor"
+          },
+          "upperCursor": {
+            "$ref": "#/components/schemas/SyncCursor"
+          },
+          "windowExpiresAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "asOf": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "serverTime": {
+            "$ref": "#/components/schemas/UtcTime"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SyncChange"
+            }
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "recoveryAnchor": {
+            "$ref": "#/components/schemas/SyncRecoveryAnchor"
+          },
+          "recoveryAnchorExpiresAt": {
+            "$ref": "#/components/schemas/UtcTime"
+          }
+        },
+        "required": [
+          "scopeId",
+          "subjectId",
+          "grantVersion",
+          "streamId",
+          "queryScope",
+          "fromCursor",
+          "nextCursor",
+          "upperCursor",
+          "windowExpiresAt",
+          "asOf",
+          "serverTime",
+          "changes",
+          "hasMore",
+          "recoveryAnchor",
+          "recoveryAnchorExpiresAt"
+        ],
+        "additionalProperties": false,
+        "description": "首次省略 upperCursor 建立固定窗口，后续页原样携带；即使没有可见事件也推进已扫描游标。最终页 hasMore=false 且 nextCursor 与 upperCursor 完全相同。锚点对应 nextCursor，须与数据和候选在本地同事务提交。"
+      },
+      "SyncSnapshotResponse": {
+        "type": "object",
+        "properties": {
+          "contractVersion": {
+            "type": "string",
+            "const": "1.1"
+          },
+          "code": {
+            "type": "integer",
+            "const": 200
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SyncSnapshotPageData"
+          },
+          "timestamp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "UTC epoch 毫秒，仅诊断，不作为同步顺序或业务时间。"
+          }
+        },
+        "required": [
+          "contractVersion",
+          "code",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      },
+      "SyncChangesResponse": {
+        "type": "object",
+        "properties": {
+          "contractVersion": {
+            "type": "string",
+            "const": "1.1"
+          },
+          "code": {
+            "type": "integer",
+            "const": 200
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/SyncChangesData"
+          },
+          "timestamp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "UTC epoch 毫秒，仅诊断，不作为同步顺序或业务时间。"
+          }
+        },
+        "required": [
+          "contractVersion",
+          "code",
+          "message",
+          "data",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      },
+      "SyncErrorResponse": {
+        "description": "继承后台公共 ErrorResponse 的具体 data 字段，不另定义操作字段或 fieldErrors 结构。公共响应须包含 contractVersion=1.1；各同步错误机器码见 responses。 公共 errorCode 必须是可扩展字符串，不能封闭为仅 core 已知值的枚举。",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ErrorResponse"
+          },
+          {
+            "type": "object",
+            "required": [
+              "contractVersion"
+            ],
+            "properties": {
+              "contractVersion": {
+                "type": "string",
+                "const": "1.1"
+              }
+            }
+          }
+        ]
+      },
+      "SyncPositiveMillis": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991,
+        "description": "毫秒数。仅声明类型与正数约束；实际值由部署能力配置提供，不内置默认数值。"
+      },
+      "SyncCapabilities": {
+        "type": "object",
+        "description": "供后台 capabilities.sync 引用的同步配置子对象；无实际配置值。configured=false 时数值字段全部为 null，不能据此推定无限或零。",
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          },
+          "pageSizeDefault": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPageSize"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pageSizeMax": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPageSize"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pollIntervalMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retryInitialDelayMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retryMaxDelayMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "changeRetentionMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snapshotTtlMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deltaWindowTtlMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recoveryAnchorTtlMs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncPositiveMillis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "configured",
+          "pageSizeDefault",
+          "pageSizeMax",
+          "pollIntervalMs",
+          "retryInitialDelayMs",
+          "retryMaxDelayMs",
+          "changeRetentionMs",
+          "snapshotTtlMs",
+          "deltaWindowTtlMs",
+          "recoveryAnchorTtlMs"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "configured": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "pageSizeDefault": {
+                  "$ref": "#/components/schemas/SyncPageSize"
+                },
+                "pageSizeMax": {
+                  "$ref": "#/components/schemas/SyncPageSize"
+                },
+                "pollIntervalMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                },
+                "retryInitialDelayMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                },
+                "retryMaxDelayMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                },
+                "changeRetentionMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                },
+                "snapshotTtlMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                },
+                "deltaWindowTtlMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                },
+                "recoveryAnchorTtlMs": {
+                  "$ref": "#/components/schemas/SyncPositiveMillis"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "configured": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "pageSizeDefault": {
+                  "type": "null"
+                },
+                "pageSizeMax": {
+                  "type": "null"
+                },
+                "pollIntervalMs": {
+                  "type": "null"
+                },
+                "retryInitialDelayMs": {
+                  "type": "null"
+                },
+                "retryMaxDelayMs": {
+                  "type": "null"
+                },
+                "changeRetentionMs": {
+                  "type": "null"
+                },
+                "snapshotTtlMs": {
+                  "type": "null"
+                },
+                "deltaWindowTtlMs": {
+                  "type": "null"
+                },
+                "recoveryAnchorTtlMs": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "parameters": {
+      "SyncSnapshotId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "当前主体拥有的固定快照 ID。",
+        "schema": {
+          "$ref": "#/components/schemas/Id"
+        }
+      },
+      "SyncPageTokenParameter": {
+        "name": "pageToken",
+        "in": "query",
+        "required": false,
+        "description": "省略返回同一快照第一页；后续页使用原 nextPageToken。",
+        "schema": {
+          "$ref": "#/components/schemas/SyncPageToken"
+        }
+      },
+      "SyncCursorParameter": {
+        "name": "cursor",
+        "in": "query",
+        "required": true,
+        "description": "当前已持久提交或当前暂存分页的游标，原样传递。",
+        "schema": {
+          "$ref": "#/components/schemas/SyncCursor"
+        }
+      },
+      "SyncUpperCursorParameter": {
+        "name": "upperCursor",
+        "in": "query",
+        "required": false,
+        "description": "首次增量请求省略；后续页必须使用该窗口返回值，不能每页取新上界。",
+        "schema": {
+          "$ref": "#/components/schemas/SyncCursor"
+        }
+      },
+      "SyncExpectedGrantVersion": {
+        "name": "expectedGrantVersion",
+        "in": "query",
+        "required": true,
+        "description": "当前 /me 的授权版本，不能用工单 version 替代。",
+        "schema": {
+          "$ref": "#/components/schemas/Version"
+        }
+      },
+      "SyncPageSizeParameter": {
+        "name": "pageSize",
+        "in": "query",
+        "required": false,
+        "description": "增量每页扫描记录上限，可见事件数可能更少甚至为零；默认/上限由 capabilities 提供。",
+        "schema": {
+          "$ref": "#/components/schemas/SyncPageSize"
+        }
+      }
+    },
+    "responses": {
+      "SyncBadRequest": {
+        "description": "游标、分页令牌、请求形态或窗口不合法。无业务写入。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "invalidCursor": {
+                "summary": "同步游标无效，请重新建立基线",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 400,
+                  "message": "同步游标无效，请重新建立基线",
+                  "data": {
+                    "errorCode": "SYNC_CURSOR_INVALID",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "FIX_INPUT",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "invalidPage": {
+                "summary": "分页令牌与当前快照不匹配",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 400,
+                  "message": "分页令牌与当前快照不匹配",
+                  "data": {
+                    "errorCode": "SYNC_PAGE_TOKEN_INVALID",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "FIX_INPUT",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "invalidWindow": {
+                "summary": "增量分页上下界不属于同一窗口",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 400,
+                  "message": "增量分页上下界不属于同一窗口",
+                  "data": {
+                    "errorCode": "SYNC_WINDOW_MISMATCH",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "FIX_INPUT",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncUnauthorized": {
+        "description": "登录失效；隔离保留草稿与未知操作，认证恢复后先查询。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "unauthenticated": {
+                "summary": "登录已失效，请重新认证",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 401,
+                  "message": "登录已失效，请重新认证",
+                  "data": {
+                    "errorCode": "SESSION_EXPIRED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "REAUTH",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncForbidden": {
+        "description": "没有同步权限或令牌上下文不匹配；停止同步并隔离缓存。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "forbidden": {
+                "summary": "当前身份已无工单查询权限",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 403,
+                  "message": "当前身份已无工单查询权限",
+                  "data": {
+                    "errorCode": "FORBIDDEN",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "NONE",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "contextMismatch": {
+                "summary": "同步令牌不属于当前身份或业务范围",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 403,
+                  "message": "同步令牌不属于当前身份或业务范围",
+                  "data": {
+                    "errorCode": "SYNC_TOKEN_CONTEXT_MISMATCH",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "NONE",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncSnapshotNotFound": {
+        "description": "快照不存在或对当前主体不可见，不泄露其他主体快照。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "snapshotMissing": {
+                "summary": "快照不存在，请按原恢复锚点重新同步",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 404,
+                  "message": "快照不存在，请按原恢复锚点重新同步",
+                  "data": {
+                    "errorCode": "SYNC_SNAPSHOT_NOT_FOUND",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "USER_RETRY",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncGrantChanged": {
+        "description": "授权版本不一致。刷新 /me 后重建完整范围基线；不返回部分数据。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "grantChanged": {
+                "summary": "授权范围已变化，请刷新身份并重建范围基线",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 409,
+                  "message": "授权范围已变化，请刷新身份并重建范围基线",
+                  "data": {
+                    "errorCode": "SYNC_GRANT_CHANGED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "QUERY_FIRST",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncGone": {
+        "description": "变更、快照、窗口失效或流更换；区分变更保留期与恢复锚点可验证性。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "cursorExpired": {
+                "summary": "变更记录已过保留期，请使用已提交恢复锚点建立快照",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 410,
+                  "message": "变更记录已过保留期，请使用已提交恢复锚点建立快照",
+                  "data": {
+                    "errorCode": "CURSOR_EXPIRED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "QUERY_FIRST",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "snapshotExpired": {
+                "summary": "快照已失效，请保留当前草稿并重新同步",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 410,
+                  "message": "快照已失效，请保留当前草稿并重新同步",
+                  "data": {
+                    "errorCode": "SNAPSHOT_EXPIRED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "QUERY_FIRST",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "windowExpired": {
+                "summary": "固定增量窗口已失效，请从已提交位置恢复",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 410,
+                  "message": "固定增量窗口已失效，请从已提交位置恢复",
+                  "data": {
+                    "errorCode": "SYNC_WINDOW_EXPIRED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "QUERY_FIRST",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "streamChanged": {
+                "summary": "同步流已更换，请重建基线",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 410,
+                  "message": "同步流已更换，请重建基线",
+                  "data": {
+                    "errorCode": "SYNC_STREAM_CHANGED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "QUERY_FIRST",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncValidationError": {
+        "description": "分页参数不满足真实能力配置；不静默截断。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "invalidPageSize": {
+                "summary": "分页数量不符合能力配置",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 422,
+                  "message": "分页数量不符合能力配置",
+                  "data": {
+                    "errorCode": "SYNC_PAGE_SIZE_INVALID",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "FIX_INPUT",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncRateLimited": {
+        "description": "只读同步退避，实际间隔来自 capabilities；不进行业务重提。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "rateLimited": {
+                "summary": "查询过于频繁，请按能力配置稍后重试",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 429,
+                  "message": "查询过于频繁，请按能力配置稍后重试",
+                  "data": {
+                    "errorCode": "TEMPORARILY_UNAVAILABLE",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "USER_RETRY",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncUnavailable": {
+        "description": "查询不可用或同步参数未配置。不得伪成功返回空数据或推进游标。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncErrorResponse"
+            },
+            "examples": {
+              "queryUnavailable": {
+                "summary": "同步查询暂不可用，已保存数据保持不变",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 503,
+                  "message": "同步查询暂不可用，已保存数据保持不变",
+                  "data": {
+                    "errorCode": "TEMPORARILY_UNAVAILABLE",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "USER_RETRY",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "notConfigured": {
+                "summary": "同步能力尚未配置",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 503,
+                  "message": "同步能力尚未配置",
+                  "data": {
+                    "errorCode": "SYNC_CONFIGURATION_REQUIRED",
+                    "fieldErrors": [],
+                    "operationId": null,
+                    "retryPolicy": "WAIT_CONFIGURATION",
+                    "state": null,
+                    "latestResource": null,
+                    "nextQueryAfterMs": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncSnapshotCreated": {
+        "description": "200，查询快照建立完成并返回第一页；不修改工单，不使用操作 Idempotency-Key。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncSnapshotResponse"
+            },
+            "examples": {
+              "initialFirst": {
+                "summary": "首次基线第一页；既有工单无候选",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-initial",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:04:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "INITIAL_BASELINE",
+                      "reasonCode": null,
+                      "candidateCount": 0
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-old-1",
+                          "orderNo": "WO-order-old-1",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-old-1",
+                            "code": "CP-order-old-1",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      },
+                      {
+                        "workOrder": {
+                          "id": "order-old-2",
+                          "orderNo": "WO-order-old-2",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-old-2",
+                            "code": "CP-order-old-2",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "COMPLETED",
+                          "resultType": "HANDLED",
+                          "version": 2,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": "2026-11-10T02:01:00.000Z",
+                          "completedAt": "2026-11-10T02:03:00.000Z",
+                          "allowedActions": [
+                            "VIEW"
+                          ]
+                        },
+                        "creationCandidate": null
+                      }
+                    ],
+                    "totalCount": 3,
+                    "pageSize": 2,
+                    "nextPageToken": "opaque.page.initial.second"
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "recoveredSameGrant": {
+                "summary": "变更游标过期但锚点有效；恢复原创建事件候选",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-recover",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:04:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "RECOVERED_SAME_GRANT",
+                      "reasonCode": null,
+                      "candidateCount": 1
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-old-1",
+                          "orderNo": "WO-order-old-1",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-old-1",
+                            "code": "CP-order-old-1",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      },
+                      {
+                        "workOrder": {
+                          "id": "order-gap-new",
+                          "orderNo": "WO-order-gap-new",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-gap-new",
+                            "code": "CP-order-gap-new",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": {
+                          "workOrderId": "order-gap-new",
+                          "creationEventId": "event-create-order-gap-new",
+                          "eventType": "ORDER_CREATED",
+                          "proofSource": "RECOVERY_ANCHOR"
+                        }
+                      }
+                    ],
+                    "totalCount": 2,
+                    "pageSize": 2,
+                    "nextPageToken": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "anchorExpired": {
+                "summary": "锚点无法证明历史；重建数据但不补造候选",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-unproven",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:04:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "UNPROVEN_BASELINE",
+                      "reasonCode": "ANCHOR_EXPIRED",
+                      "candidateCount": 0
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-gap-new",
+                          "orderNo": "WO-order-gap-new",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-gap-new",
+                            "code": "CP-order-gap-new",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      }
+                    ],
+                    "totalCount": 1,
+                    "pageSize": 2,
+                    "nextPageToken": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "anchorMissing": {
+                "summary": "已有客户端遗失锚点；明确无证明重建",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-missing",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:04:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "UNPROVEN_BASELINE",
+                      "reasonCode": "ANCHOR_MISSING",
+                      "candidateCount": 0
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-gap-new",
+                          "orderNo": "WO-order-gap-new",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-gap-new",
+                            "code": "CP-order-gap-new",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      }
+                    ],
+                    "totalCount": 1,
+                    "pageSize": 2,
+                    "nextPageToken": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "grantExpanded": {
+                "summary": "扩大授权后建立新范围基线；历史工单不提醒",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-expanded",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 8,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a",
+                        "station-b"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:04:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "AUTHORIZATION_REBASELINED",
+                      "reasonCode": "AUTHORIZATION_CHANGED",
+                      "candidateCount": 0
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-old-1",
+                          "orderNo": "WO-order-old-1",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-old-1",
+                            "code": "CP-order-old-1",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      },
+                      {
+                        "workOrder": {
+                          "id": "order-history-b",
+                          "orderNo": "WO-order-history-b",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-b",
+                            "name": "示例站点乙"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-history-b",
+                            "code": "CP-order-history-b",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      }
+                    ],
+                    "totalCount": 2,
+                    "pageSize": 2,
+                    "nextPageToken": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "grantReduced": {
+                "summary": "部分撤权后重建剩余范围；不保留撤权缓存可见性",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-reduced",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 8,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:04:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "AUTHORIZATION_REBASELINED",
+                      "reasonCode": "AUTHORIZATION_CHANGED",
+                      "candidateCount": 0
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-old-1",
+                          "orderNo": "WO-order-old-1",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-old-1",
+                            "code": "CP-order-old-1",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        },
+                        "creationCandidate": null
+                      }
+                    ],
+                    "totalCount": 1,
+                    "pageSize": 2,
+                    "nextPageToken": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncSnapshotPage": {
+        "description": "200，同一固定快照的页；省略 pageToken 可重取第一页。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncSnapshotResponse"
+            },
+            "examples": {
+              "initialSecond": {
+                "summary": "后续页与第一页共享固定基线及恢复决定",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "snapshotId": "snapshot-initial",
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "asOf": "2026-11-10T02:04:00.000Z",
+                    "serverTime": "2026-11-10T02:05:00.000Z",
+                    "expiresAt": "2026-11-10T02:18:21.456Z",
+                    "baseCursor": "opaque.cur.snapshot.base",
+                    "recoveryAnchor": "opaque.anchor.snapshot.base",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z",
+                    "recovery": {
+                      "state": "INITIAL_BASELINE",
+                      "reasonCode": null,
+                      "candidateCount": 0
+                    },
+                    "rows": [
+                      {
+                        "workOrder": {
+                          "id": "order-old-3",
+                          "orderNo": "WO-order-old-3",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-old-3",
+                            "code": "CP-order-old-3",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PROCESSING",
+                          "resultType": null,
+                          "version": 1,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": "2026-11-10T02:01:00.000Z",
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "COMPLETE"
+                          ]
+                        },
+                        "creationCandidate": null
+                      }
+                    ],
+                    "totalCount": 3,
+                    "pageSize": 2,
+                    "nextPageToken": null
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncChangesPage": {
+        "description": "200，固定窗口的一页；零可见事件仍可推进游标。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SyncChangesResponse"
+            },
+            "examples": {
+              "firstPage": {
+                "summary": "真实创建进入候选暂存",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "fromCursor": "opaque.cur.snapshot.base",
+                    "nextCursor": "opaque.cur.window.middle",
+                    "upperCursor": "opaque.cur.window.upper",
+                    "windowExpiresAt": "2026-11-10T02:19:22.789Z",
+                    "asOf": "2026-11-10T02:07:00.000Z",
+                    "serverTime": "2026-11-10T02:08:00.000Z",
+                    "changes": [
+                      {
+                        "changeId": "event-create-order-live-new",
+                        "revision": "opaque.cur.event.created",
+                        "entityId": "order-live-new",
+                        "entityType": "WORK_ORDER",
+                        "eventType": "ORDER_CREATED",
+                        "version": 0,
+                        "stationId": "station-a",
+                        "occurredAt": "2026-11-10T02:06:00.000Z",
+                        "workOrder": {
+                          "id": "order-live-new",
+                          "orderNo": "WO-order-live-new",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-live-new",
+                            "code": "CP-order-live-new",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "PENDING",
+                          "resultType": null,
+                          "version": 0,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": null,
+                          "completedAt": null,
+                          "allowedActions": [
+                            "VIEW",
+                            "START"
+                          ]
+                        }
+                      }
+                    ],
+                    "hasMore": true,
+                    "recoveryAnchor": "opaque.anchor.page",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z"
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "lastPage": {
+                "summary": "后页显示该单已完成，候选不可提醒",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "fromCursor": "opaque.cur.window.middle",
+                    "nextCursor": "opaque.cur.window.upper",
+                    "upperCursor": "opaque.cur.window.upper",
+                    "windowExpiresAt": "2026-11-10T02:19:22.789Z",
+                    "asOf": "2026-11-10T02:07:00.000Z",
+                    "serverTime": "2026-11-10T02:08:00.000Z",
+                    "changes": [
+                      {
+                        "changeId": "event-order_updated-order-live-new",
+                        "revision": "opaque.cur.event.completed",
+                        "entityId": "order-live-new",
+                        "entityType": "WORK_ORDER",
+                        "eventType": "ORDER_UPDATED",
+                        "version": 2,
+                        "stationId": "station-a",
+                        "occurredAt": "2026-11-10T02:06:00.000Z",
+                        "workOrder": {
+                          "id": "order-live-new",
+                          "orderNo": "WO-order-live-new",
+                          "scopeId": "scope-example",
+                          "station": {
+                            "id": "station-a",
+                            "name": "示例站点甲"
+                          },
+                          "checkPoint": {
+                            "id": "point-order-live-new",
+                            "code": "CP-order-live-new",
+                            "name": "示例检查点",
+                            "location": "现场已核实的示例位置"
+                          },
+                          "problem": {
+                            "title": "卫生异常",
+                            "summary": "整体问题的示例说明"
+                          },
+                          "status": "COMPLETED",
+                          "resultType": "HANDLED",
+                          "version": 2,
+                          "evidenceVersion": 0,
+                          "reviewVersion": 0,
+                          "assignee": {
+                            "personKey": "worker_li_ming",
+                            "name": "李明"
+                          },
+                          "createdAt": "2026-11-10T02:00:00.000Z",
+                          "startedAt": "2026-11-10T02:01:00.000Z",
+                          "completedAt": "2026-11-10T02:03:00.000Z",
+                          "allowedActions": [
+                            "VIEW"
+                          ]
+                        }
+                      }
+                    ],
+                    "hasMore": false,
+                    "recoveryAnchor": "opaque.anchor.window.completed",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z"
+                  },
+                  "timestamp": 1794276000000
+                }
+              },
+              "filteredEmpty": {
+                "summary": "扫描到上界但无当前主体可见事件",
+                "value": {
+                  "contractVersion": "1.1",
+                  "code": 200,
+                  "message": "同步成功",
+                  "data": {
+                    "scopeId": "scope-example",
+                    "subjectId": "subject-li",
+                    "grantVersion": 7,
+                    "streamId": "stream-example",
+                    "queryScope": {
+                      "stationIds": [
+                        "station-a"
+                      ],
+                      "visibility": "ASSIGNED_TO_SUBJECT"
+                    },
+                    "fromCursor": "opaque.cur.filtered.start",
+                    "nextCursor": "opaque.cur.window.upper",
+                    "upperCursor": "opaque.cur.window.upper",
+                    "windowExpiresAt": "2026-11-10T02:19:22.789Z",
+                    "asOf": "2026-11-10T02:07:00.000Z",
+                    "serverTime": "2026-11-10T02:08:00.000Z",
+                    "changes": [],
+                    "hasMore": false,
+                    "recoveryAnchor": "opaque.anchor.window.completed",
+                    "recoveryAnchorExpiresAt": "2026-12-01T03:14:15.926Z"
+                  },
+                  "timestamp": 1794276000000
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

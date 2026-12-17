@@ -1,0 +1,83 @@
+[
+  {
+    "text": "现场工单",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,54][462,122]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "本单已完成。本机未提交材料保留为只读，请查看正式记录",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,122][462,206]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "合成检查 1检查异常",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,206][462,274]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "WO-e2a5a63a-a914-4638-ab6c-4af7db557e45 · 已完成",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,274][462,400]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "测试车站\n合成区域2",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,400][462,494]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "查看本周期关联检查与原始证据",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,494][462,553]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "创建：2026-11-10T09:07:24.766Z\n开始：尚无记录\n完成：2026-11-10T09:14:14.303Z",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,553][462,667]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "正式完成记录",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,667][462,735]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "现场结果：需要配件",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,735][462,788]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  }
+]

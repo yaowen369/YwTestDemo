@@ -1,0 +1,65 @@
+[
+  {
+    "text": "处理与独立验收记录",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,36][462,66]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "人工意见 · 王飞（本地演示）\n2026-11-10T09:18:16.091Z\n本地人工联调：已确认需门锁组件，待配件到位后安排后续处理。本条仅补充意见。",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,66][462,258]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "系统默认通过 · 系统\n2026-11-10T09:14:14.314Z\n",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,258][462,374]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "管理台代录完成 · 王飞（本地演示）\n2026-11-10T09:14:14.308Z\n",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,374][462,490]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "创建并分配 · 系统\n2026-11-10T09:07:24.771Z\n",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,490][462,606]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "共 4 条 · 第 1 页",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,606][462,662]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "返回工单详情",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,674][462,752]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]

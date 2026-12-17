@@ -1,0 +1,79 @@
+{
+  "说明": "共同 OpenAPI 校验实际 Kotlin 请求及本地合成同步响应；不代表真实环境验收",
+  "openapiVersion": "1.1.2",
+  "openapiSha256": "5a7757346e363aaaf4ddc780f5166ff574bf3be0032b38df4f1c7495029693cf",
+  "files": {
+    "android-generated-requests.json": "024a5c0068fb566299fcccc9210fa9fd7451a2116d3dc47e1e63e8c63c71c203",
+    "android-generated-sync-requests.json": "aa390c8125a66fc3aa0af6fc57d02bdd65e43710a6dca0c9c607ad811d12316e"
+  },
+  "results": [
+    {
+      "name": "START实际命令",
+      "schema": "CoreStartBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "申请HANDLED照片",
+      "schema": "CoreMaterialCreateBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "COMPLETE实际命令",
+      "schema": "CoreCompleteBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "申请NO_ANOMALY照片",
+      "schema": "CoreMaterialCreateBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "COMPLETE实际命令",
+      "schema": "CoreCompleteBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "COMPLETE实际命令",
+      "schema": "CoreCompleteBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "COMPLETE实际命令",
+      "schema": "CoreCompleteBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "明确封存",
+      "schema": "CoreResolveBody",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "固定快照",
+      "schema": "SyncSnapshotRequest",
+      "method": "POST",
+      "valid": true
+    },
+    {
+      "name": "固定窗口增量查询",
+      "schema": null,
+      "method": "GET",
+      "valid": true
+    },
+    {
+      "schema": "SyncSnapshotPageData",
+      "valid": true
+    },
+    {
+      "schema": "SyncChangesData",
+      "valid": true
+    }
+  ]
+}

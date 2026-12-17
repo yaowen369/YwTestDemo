@@ -1,0 +1,83 @@
+[
+  {
+    "text": "正式完成记录",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,36][462,89]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "现场结果：需要配件",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,89][462,148]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "所需配件：本地联调专用门锁组件",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,148][462,207]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "实际处理人：李明（本地演示）\n录入人：王飞（本地演示）\n来源：管理台代录\n现场时间：未记录\n提交时间：2026-11-10T09:14:14.303Z",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,207][462,381]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "系统默认通过：是\n人工确认次数：0\n最后人工确认：未记录",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,381][462,495]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "下面的本机未提交材料不属于正式结果，保留供查看。",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,495][462,579]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "查看原始巡检证据",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,591][462,669]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "查看处理与验收记录",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,681][462,759]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "重新核实工单 / 原操作",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,771][462,788]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]

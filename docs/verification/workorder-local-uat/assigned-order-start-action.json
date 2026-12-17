@@ -1,0 +1,74 @@
+[
+  {
+    "text": "测试车站\n合成区域1",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,36][462,129]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "查看本周期关联检查与原始证据",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,129][462,188]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "创建：2026-11-10T09:07:24.782Z\n开始：尚无记录\n完成：尚无记录",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,188][462,302]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "查看原始巡检证据",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,314][462,392]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "查看处理与验收记录",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,404][462,482]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "重新核实工单 / 原操作",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,494][462,572]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "开始处理",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,584][462,662]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "返回工单列表",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,674][462,752]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]

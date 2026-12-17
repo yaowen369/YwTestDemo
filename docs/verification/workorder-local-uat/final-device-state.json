@@ -1,0 +1,38 @@
+{
+  "核验时间": "2026-11-10T18:00:15.761078+08:00",
+  "serial": "HMC62C230900492",
+  "packageName": "ywdemo.example.yaoxiaowen",
+  "安装元数据": {
+    "versionCode": 5,
+    "versionName": "1.4",
+    "firstInstallTime": "2026-10-27 17:18:23",
+    "lastUpdateTime": "2026-11-10 17:40:20",
+    "ceDataInode": 598289,
+    "minSdk": 24,
+    "targetSdk": 33
+  },
+  "本地APK": {
+    "path": "/Users/yaowen/code/my_code/YwTestDemo/app/build/outputs/apk/debug/app-debug.apk",
+    "size": 3937329,
+    "sha256": "c7153329fa9a221d37fa4abf3927c468a1c92ece767aab5443a5b85528928636"
+  },
+  "已安装APK": {
+    "sha256": "c7153329fa9a221d37fa4abf3927c468a1c92ece767aab5443a5b85528928636",
+    "与本地APK一致": true
+  },
+  "输入法": {
+    "原输入法": "com.iflytek.inputmethod/.FlyIME",
+    "当前输入法": "com.iflytek.inputmethod/.FlyIME",
+    "已恢复": true
+  },
+  "USB映射": "UsbFfs tcp:18086 tcp:18086",
+  "当前焦点": "mCurrentFocus=Window{8cc28af u0 ywdemo.example.yaoxiaowen/ywdemo.example.yaoxiaowen.MainActivity}",
+  "当前页面": "我的工单 → 待处理",
+  "当前身份": "李明（本地演示）",
+  "保留待处理工单": [
+    "3ba0a158-fad5-4339-af0a-52ba97289f94",
+    "9decaf2a-acf6-4abf-9c3f-250616aa64ed"
+  ],
+  "两张新单均未开始或完成": true,
+  "最终截图": "final-pending-list.png"
+}

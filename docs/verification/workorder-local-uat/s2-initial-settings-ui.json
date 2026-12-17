@@ -1,0 +1,74 @@
+[
+  {
+    "text": "现场工单",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,54][462,122]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "尚未配置巡检服务，请由管理员完成接入设置",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,122][462,178]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "接入设置（管理员）",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,178][462,237]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "仅需首次使用或更换环境时设置。普通登录无需重复填写。",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,237][462,321]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "服务地址（HTTPS）",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,321][462,377]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "class": "android.widget.EditText",
+    "content-desc": "",
+    "bounds": "[18,377][462,434]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "已登记客户端标识",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,434][462,490]",
+    "clickable": "false",
+    "password": "false"
+  },
+  {
+    "text": "",
+    "class": "android.widget.EditText",
+    "content-desc": "",
+    "bounds": "[18,490][462,547]",
+    "clickable": "true",
+    "password": "false"
+  },
+  {
+    "text": "保存接入设置",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,559][462,637]",
+    "clickable": "true",
+    "password": "false"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "text": "我的工单",
+    "class": "android.widget.TextView",
+    "bounds": "[18,54][462,122]",
+    "clickable": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "李明（本地演示）",
+    "class": "android.widget.TextView",
+    "bounds": "[18,133][276,189]",
+    "clickable": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "刷新",
+    "class": "android.widget.Button",
+    "bounds": "[276,122][372,200]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "设置",
+    "class": "android.widget.Button",
+    "bounds": "[378,122][462,200]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "待处理",
+    "class": "android.widget.Button",
+    "bounds": "[18,206][162,284]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "处理中",
+    "class": "android.widget.Button",
+    "bounds": "[168,206][312,284]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "已完成",
+    "class": "android.widget.Button",
+    "bounds": "[318,206][462,284]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "共 0 单 · 第 1 页",
+    "class": "android.widget.TextView",
+    "bounds": "[18,284][462,340]",
+    "clickable": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "当前筛选暂无工单",
+    "class": "android.widget.TextView",
+    "bounds": "[18,340][462,399]",
+    "clickable": "false",
+    "enabled": "true"
+  }
+]

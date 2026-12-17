@@ -1,0 +1,37 @@
+[
+  {
+    "text": "账户设置",
+    "class": "android.widget.TextView",
+    "bounds": "[72,237][408,281]",
+    "clickable": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "当前范围：scope-a",
+    "class": "android.widget.TextView",
+    "bounds": "[54,293][426,349]",
+    "clickable": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "刷新会话 / 选择范围",
+    "class": "android.widget.Button",
+    "bounds": "[54,361][426,439]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "退出登录并撤销会话",
+    "class": "android.widget.Button",
+    "bounds": "[54,451][426,529]",
+    "clickable": "true",
+    "enabled": "true"
+  },
+  {
+    "text": "关闭",
+    "class": "android.widget.Button",
+    "bounds": "[330,547][426,619]",
+    "clickable": "true",
+    "enabled": "true"
+  }
+]

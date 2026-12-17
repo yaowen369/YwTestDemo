@@ -1,0 +1,64 @@
+{
+  "测试": {
+    "tests": 61,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "测试组": [
+    {
+      "name": "ywdemo.example.yaoxiaowen.DemoScenarioCatalogTest",
+      "tests": 4
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.ContractTest",
+      "tests": 5
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.LocalRecoveryTest",
+      "tests": 9
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.S2BackendFixtureTest",
+      "tests": 10
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.S2MigrationTest",
+      "tests": 1
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.S2ProcessingTest",
+      "tests": 14
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.S2QueryTest",
+      "tests": 1
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.S2SyncTest",
+      "tests": 8
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.S2UiTest",
+      "tests": 4
+    },
+    {
+      "name": "ywdemo.example.yaoxiaowen.workorder.SessionAndLayoutTest",
+      "tests": 5
+    }
+  ],
+  "Lint": {
+    "Error": 0,
+    "Warning": 19
+  },
+  "APK": {
+    "path": "/Users/yaowen/code/my_code/YwTestDemo/app/build/outputs/apk/s2-final/app-debug.apk",
+    "size": 3934364,
+    "sha256": "b41ece4bbf2e1118132941d4b434bea3dd40cbbac17125932b97fb7d11b2946c",
+    "applicationId": "ywdemo.example.yaoxiaowen",
+    "versionName": "1.4",
+    "versionCode": 5
+  },
+  "后台响应消费记录": "/Users/yaowen/code/my_code/YwTestDemo/docs/verification/workorder-s2/android-backend-fixture-consumption.json",
+  "边界": "本地 Kotlin/Robolectric、后台录制响应回放与 debug 构建；未访问真实业务接口，未安装设备，不计入原66项验收"
+}

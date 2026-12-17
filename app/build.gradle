@@ -3,6 +3,16 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// 发布签名由本机配置提供，不在源码中保存密码或签名材料。
+def releaseSigningFile = rootProject.file('keystore.properties')
+def releaseSigningProperties = new Properties()
+if (releaseSigningFile.isFile()) {
+    releaseSigningFile.withInputStream { releaseSigningProperties.load(it) }
+}
+def releaseSigningReady = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].every {
+    releaseSigningProperties.getProperty(it)?.trim()
+}
+
 android {
     namespace 'ywdemo.example.yaoxiaowen'
     compileSdk 33
@@ -14,8 +24,21 @@ android {
         versionName '2.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
+    signingConfigs {
+        if (releaseSigningReady) {
+            release {
+                storeFile rootProject.file(releaseSigningProperties.getProperty('storeFile'))
+                storePassword releaseSigningProperties.getProperty('storePassword')
+                keyAlias releaseSigningProperties.getProperty('keyAlias')
+                keyPassword releaseSigningProperties.getProperty('keyPassword')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseSigningReady) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -30,6 +53,17 @@ android {
         unitTests.all {
             // Android 文件提供器测试在新版 Java 下需要访问文件描述符。
             jvmArgs '--add-opens=java.base/java.io=ALL-UNNAMED'
+        }
+    }
+}
+
+// 配置缺失时直接阻止发布构建，避免把未签名 APK 当作可安装包交付。
+tasks.configureEach {
+    if (name == 'preReleaseBuild') {
+        doFirst {
+            if (!releaseSigningReady) {
+                throw new GradleException('Release 构建缺少签名配置，请在本机 keystore.properties 中配置 storeFile、storePassword、keyAlias、keyPassword。')
+            }
         }
     }
 }

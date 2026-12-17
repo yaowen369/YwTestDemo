@@ -1,0 +1,886 @@
+{
+  "日期": "2026-11-10",
+  "共同OpenAPI文档版本": "1.1.2",
+  "传输contractVersion": "1.1",
+  "验证方式": "使用实际Kotlin解析器、WorkOrderApi、ProcessingRepository、SessionRepository、SyncRepository及合成Room数据库回放后台原始响应；不联网",
+  "结果": "通过",
+  "响应总数": 96,
+  "业务解析或仓库消费成功响应": 89,
+  "按实际状态抛出的错误响应": 3,
+  "仅成功envelope层消费": 4,
+  "测试": {
+    "类": "ywdemo.example.yaoxiaowen.workorder.S2BackendFixtureTest",
+    "数量": 10,
+    "失败": 0,
+    "错误": 0,
+    "跳过": 0,
+    "方法": [
+      "recordedCheckAndHistoryPagesAreConsumedBySessionRepository",
+      "allRecordedEnvelopesAndOperationMaterialDetailParsersConsumeOriginalBytes",
+      "actualInitialAndDeltaPublishCompletedProjectionWithoutNewAlertOrUnlock",
+      "actualNotObservedStaysLockedUntilExplicitFenceAndLateRejectionKeepsFinalState",
+      "bothRecordedImageAccessResponsesUseAuthorizedOriginalStream",
+      "recordedMaterialCreateAndVerifiedReceiptsPersistWithoutSecondUpload",
+      "crossRepositoryDualPhotoCompletionAndChangesConsumeOriginalRecords",
+      "supplementalAppSyncBindsOnlyGrantAndCursorThenConsumesBothRecordedResponses",
+      "syntheticExpiryTriggersOriginalSameGrantRecoveryWithoutFalseCandidates",
+      "frozenSourceAndAllEightOriginalRequestsRemainByteIdentical"
+    ]
+  },
+  "数据集": [
+    {
+      "文件": "s2-runtime-fixtures.json",
+      "来源": "/Users/yaowen/code/bwt-smart-station/fullspace-inspection-platform/docs/contracts/s2-runtime-fixtures.json",
+      "测试资源": "/Users/yaowen/code/my_code/YwTestDemo/app/src/test/resources/contracts/s2-runtime-fixtures.json",
+      "sha256": "bf774b79e8d0fb9973745b65b71d59c50e470f4a4d72f1dfaec4875b7090a822",
+      "原字节保持": true,
+      "响应数量": 84,
+      "按模型计数": {
+        "SyncSnapshotResponse": 2,
+        "CoreOperationResponse": 58,
+        "ErrorResponse": 3,
+        "WebWorkOrderDetailResponse": 6,
+        "SyncChangesResponse": 1,
+        "WebAssociationBatchResponse": 1,
+        "WebCheckDetailResponse": 1,
+        "WebPatrolDetailResponse": 1,
+        "WebOrderCheckPageResponse": 1,
+        "WebAuditPageResponse": 1,
+        "WebOverviewResponse": 1,
+        "CoreMaterialResponse": 6,
+        "CoreMaterialAccessResponse": 2
+      },
+      "消费明细": [
+        {
+          "序号": 0,
+          "场景": "初始固定快照",
+          "模型": "SyncSnapshotResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：完整快照校验及Room事务发布",
+          "结果": "通过"
+        },
+        {
+          "序号": 1,
+          "场景": "开始成功",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 2,
+          "场景": "同键不同正文冲突",
+          "模型": "ErrorResponse",
+          "HTTP状态": 409,
+          "消费层次": "ApiModels.data：按实际HTTP状态抛出ApiFailure",
+          "结果": "通过"
+        },
+        {
+          "序号": 3,
+          "场景": "尚未观察到操作",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 4,
+          "场景": "明确未执行封存",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 5,
+          "场景": "封存后迟到命令",
+          "模型": "ErrorResponse",
+          "HTTP状态": 409,
+          "消费层次": "ApiModels.data：按实际HTTP状态抛出ApiFailure",
+          "结果": "通过"
+        },
+        {
+          "序号": 6,
+          "场景": "普通完成缺配件",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 7,
+          "场景": "完成详情",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 8,
+          "场景": "完成后人工确认",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 9,
+          "场景": "实际变更窗口",
+          "模型": "SyncChangesResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：固定增量窗口校验及Room事务发布",
+          "结果": "通过"
+        },
+        {
+          "序号": 10,
+          "场景": "同授权恢复快照",
+          "模型": "SyncSnapshotResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：完整快照校验及Room事务发布",
+          "结果": "通过"
+        },
+        {
+          "序号": 11,
+          "场景": "正式检查关联",
+          "模型": "WebAssociationBatchResponse",
+          "HTTP状态": 200,
+          "消费层次": "仅ApiModels.data成功envelope解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 12,
+          "场景": "来源检查详情",
+          "模型": "WebCheckDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "SessionRepository.checkDetail：原始证据详情解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 13,
+          "场景": "来源巡检详情",
+          "模型": "WebPatrolDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "仅ApiModels.data成功envelope解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 14,
+          "场景": "来源工单详情",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 15,
+          "场景": "工单反查正式检查",
+          "模型": "WebOrderCheckPageResponse",
+          "HTTP状态": 200,
+          "消费层次": "SessionRepository.history：正式检查分页解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 16,
+          "场景": "完整审计",
+          "模型": "WebAuditPageResponse",
+          "HTTP状态": 200,
+          "消费层次": "SessionRepository.history：审计分页解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 17,
+          "场景": "总览当前摘要",
+          "模型": "WebOverviewResponse",
+          "HTTP状态": 200,
+          "消费层次": "仅ApiModels.data成功envelope解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 18,
+          "场景": "App原文场景1：START实际命令",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 19,
+          "场景": "App原文场景2：申请HANDLED照片",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 20,
+          "场景": "实际 multipart 处理图验证",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 21,
+          "场景": "授权原图访问",
+          "模型": "CoreMaterialAccessResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.image：授权路径解析并读取合成图片流",
+          "结果": "通过"
+        },
+        {
+          "序号": 22,
+          "场景": "App原文场景3：COMPLETE实际命令",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 23,
+          "场景": "App场景完成详情3",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 24,
+          "场景": "App原文场景4：申请NO_ANOMALY照片",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 25,
+          "场景": "实际 multipart 处理图验证",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 26,
+          "场景": "授权原图访问",
+          "模型": "CoreMaterialAccessResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.image：授权路径解析并读取合成图片流",
+          "结果": "通过"
+        },
+        {
+          "序号": 27,
+          "场景": "App原文场景5：COMPLETE实际命令",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 28,
+          "场景": "App场景完成详情5",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 29,
+          "场景": "App原文场景6：COMPLETE实际命令",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 30,
+          "场景": "App场景完成详情6",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 31,
+          "场景": "App原文场景7：COMPLETE实际命令",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 32,
+          "场景": "App场景完成详情7",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 33,
+          "场景": "App原文场景8：明确封存",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 34,
+          "场景": "Web原文：V01 开始工单，版本为零",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 35,
+          "场景": "Web原文：V01 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 36,
+          "场景": "Web原文：V02 处理完成，保留有序两张材料",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 37,
+          "场景": "Web原文：V02 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 38,
+          "场景": "Web原文：V03 代录完成，含真实历史处理时间",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 39,
+          "场景": "Web原文：V03 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 40,
+          "场景": "Web原文：V04 复查原文含中文、表情、CRLF、LF、反斜杠与斜杠",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 41,
+          "场景": "Web原文：V04 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 42,
+          "场景": "Web原文：V05 明确失败后的分析重试",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 43,
+          "场景": "Web原文：V05 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 44,
+          "场景": "Web原文：V06 排查无异常分支",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 45,
+          "场景": "Web原文：V06 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 46,
+          "场景": "Web原文：V07 配件分支保留显式 null 和空数组",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 47,
+          "场景": "Web原文：V07 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 48,
+          "场景": "Web原文：V08 代录时间显式 null",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 49,
+          "场景": "Web原文：V08 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 50,
+          "场景": "Web原文：V09 确认验收允许 text 为 null",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 51,
+          "场景": "Web原文：V09 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 52,
+          "场景": "Web原文：V10 对象字段重排与 JSON 空白不改变摘要",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 53,
+          "场景": "Web原文：V10 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 54,
+          "场景": "Web原文：V11 Unicode 转义与等价表情代理对不改变摘要",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 55,
+          "场景": "Web原文：V11 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 56,
+          "场景": "Web原文：V12 材料数组倒序必须改变摘要",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 57,
+          "场景": "Web原文：V12 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 58,
+          "场景": "Web原文：V13 原文首尾空格保留",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 59,
+          "场景": "Web原文：V13 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 60,
+          "场景": "Web原文：V14 删除首尾空格后属于新 payload",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 61,
+          "场景": "Web原文：V14 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 62,
+          "场景": "Web原文：V15 单码点重音字符原样保留",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 63,
+          "场景": "Web原文：V15 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 64,
+          "场景": "Web原文：V16 组合重音字符不做 NFC 转换",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 65,
+          "场景": "Web原文：V16 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 66,
+          "场景": "Web原文：V17 最大安全整数不丢精度",
+          "模型": "ErrorResponse",
+          "HTTP状态": 409,
+          "消费层次": "ApiModels.data：按实际HTTP状态抛出ApiFailure",
+          "结果": "通过"
+        },
+        {
+          "序号": 67,
+          "场景": "Web原文：V17 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 68,
+          "场景": "Web原文：V39 新开始操作遇已完成单返回只读事实",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 69,
+          "场景": "Web原文：V39 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 70,
+          "场景": "Web原文：V40 成功原操作重放先取原回执，不重新校验旧版本",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 71,
+          "场景": "Web原文：V40 原操作 resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 72,
+          "场景": "Web原文：处理照片管理器实际申请 HANDLED",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 73,
+          "场景": "Web原文：管理器实际发送 PROXY_COMPLETE HANDLED",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 74,
+          "场景": "Web原文：管理器实际发送 PROXY_COMPLETE resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 75,
+          "场景": "Web原文：处理照片管理器实际申请 NO_ANOMALY",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 76,
+          "场景": "Web原文：管理器实际发送 PROXY_COMPLETE NO_ANOMALY",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 77,
+          "场景": "Web原文：管理器实际发送 PROXY_COMPLETE resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 78,
+          "场景": "Web原文：管理器实际发送 PROXY_COMPLETE PARTS_REQUIRED",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 79,
+          "场景": "Web原文：管理器实际发送 PROXY_COMPLETE resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 80,
+          "场景": "Web原文：管理器实际发送 APPEND_REVIEW NOTE",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 81,
+          "场景": "Web原文：管理器实际发送 APPEND_REVIEW resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 82,
+          "场景": "Web原文：管理器实际发送 APPEND_REVIEW CONFIRM_ACCEPTANCE",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 83,
+          "场景": "Web原文：管理器实际发送 APPEND_REVIEW resolve",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        }
+      ]
+    },
+    {
+      "文件": "s2-sync-runtime-fixtures.json",
+      "来源": "/Users/yaowen/code/bwt-smart-station/fullspace-inspection-platform/docs/contracts/s2-sync-runtime-fixtures.json",
+      "测试资源": "/Users/yaowen/code/my_code/YwTestDemo/app/src/test/resources/contracts/s2-sync-runtime-fixtures.json",
+      "sha256": "90a0628548b9b1b3147b289186b8025761c615c83e5fa4c1d8375d392990327a",
+      "原字节保持": true,
+      "响应数量": 2,
+      "按模型计数": {
+        "SyncSnapshotResponse": 1,
+        "SyncChangesResponse": 1
+      },
+      "消费明细": [
+        {
+          "序号": 0,
+          "场景": "App同步：绑定当前授权版本",
+          "模型": "SyncSnapshotResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：完整快照校验及Room事务发布",
+          "结果": "通过"
+        },
+        {
+          "序号": 1,
+          "场景": "App同步：绑定实际快照游标",
+          "模型": "SyncChangesResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：固定增量窗口校验及Room事务发布",
+          "结果": "通过"
+        }
+      ]
+    },
+    {
+      "文件": "s2-cross-runtime-fixtures.json",
+      "来源": "/Users/yaowen/code/bwt-smart-station/fullspace-inspection-platform/docs/contracts/s2-cross-runtime-fixtures.json",
+      "测试资源": "/Users/yaowen/code/my_code/YwTestDemo/app/src/test/resources/contracts/s2-cross-runtime-fixtures.json",
+      "sha256": "4a68552b72c508476896c0f1f62ace38ef551bf75a8969cc4404ce3f251455b5",
+      "原字节保持": true,
+      "响应数量": 10,
+      "按模型计数": {
+        "SyncSnapshotResponse": 1,
+        "CoreOperationResponse": 2,
+        "CoreMaterialResponse": 4,
+        "WebWorkOrderDetailResponse": 1,
+        "SyncChangesResponse": 1,
+        "WebOverviewResponse": 1
+      },
+      "消费明细": [
+        {
+          "序号": 0,
+          "场景": "跨仓后的固定快照",
+          "模型": "SyncSnapshotResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：完整快照校验及Room事务发布",
+          "结果": "通过"
+        },
+        {
+          "序号": 1,
+          "场景": "跨仓工单开始",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 2,
+          "场景": "跨仓处理照片申请0",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 3,
+          "场景": "实际 multipart 处理图验证",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 4,
+          "场景": "跨仓处理照片申请1",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 5,
+          "场景": "实际 multipart 处理图验证",
+          "模型": "CoreMaterialResponse",
+          "HTTP状态": 200,
+          "消费层次": "ProcessingModels.material：材料归属、状态、hash及上传路径解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 6,
+          "场景": "跨仓双图完成",
+          "模型": "CoreOperationResponse",
+          "HTTP状态": 200,
+          "消费层次": "ApiModels.operation：操作状态、指纹、结果与错误解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 7,
+          "场景": "跨仓完成详情",
+          "模型": "WebWorkOrderDetailResponse",
+          "HTTP状态": 200,
+          "消费层次": "WorkOrderApi.detail：正式完成记录、处理人、材料和验收信息解析",
+          "结果": "通过"
+        },
+        {
+          "序号": 8,
+          "场景": "跨仓变化同步",
+          "模型": "SyncChangesResponse",
+          "HTTP状态": 200,
+          "消费层次": "SyncRepository：固定增量窗口校验及Room事务发布",
+          "结果": "通过"
+        },
+        {
+          "序号": 9,
+          "场景": "跨仓完成总览",
+          "模型": "WebOverviewResponse",
+          "HTTP状态": 200,
+          "消费层次": "仅ApiModels.data成功envelope解析",
+          "结果": "通过"
+        }
+      ]
+    }
+  ],
+  "请求冻结": {
+    "命令材料封存": {
+      "数量": 8,
+      "sha256": "024a5c0068fb566299fcccc9210fa9fd7451a2116d3dc47e1e63e8c63c71c203",
+      "与后台rawRequest原字节一致": true
+    },
+    "同步": {
+      "数量": 2,
+      "sha256": "aa390c8125a66fc3aa0af6fc57d02bdd65e43710a6dca0c9c607ad811d12316e",
+      "后台绑定": "只将授权版本1绑定为当前2，将cursor-base绑定为实际baseCursor；冻结导出文件未修改"
+    }
+  },
+  "关键结果": [
+    "初始快照不提示历史新单；原84条中的增量仅ORDER_UPDATED和REVIEW_ADDED，最后投影COMPLETED/version3/reviewVersion2，无新单候选。",
+    "合成410触发后原样消费RECOVERED_SAME_GRANT恢复响应，回传旧锚点，发布新cursor/anchor，候选为0。",
+    "同步和恢复保留独立详情、草稿及原未知操作锁；NOT_OBSERVED不解锁，显式resolve收到NOT_APPLIED_FINAL才允许编辑；OPERATION_FENCED迟到拒绝及迟到NOT_OBSERVED不能回退终态。",
+    "HANDLED及NO_ANOMALY材料申请/VERIFIED回执进入ProcessingRepository与Room；固定75字节图片hash一致，已VERIFIED再次查询不再上传。",
+    "两条补充App同步响应由SyncRepository实际消费；pageSize2，两条基线投影及空增量无误报，cursor/anchor正确推进。",
+    "十条跨仓响应中开始/完成回执独立复算指纹，四条材料回执由实际解析器消费；正式HANDLED详情的两张材料ID、顺序、hash与原完成请求及VERIFIED回执一致。",
+    "跨仓快照及changes进入SyncRepository：两条PENDING投影中一条更新为COMPLETED，另一条保持PENDING，实际正式详情保留，无新单候选。"
+  ],
+  "边界": [
+    "后台文件来自真实Controller/Service及隔离数据库；本端只回放其录制响应，不将本地Transport替身称为App真实联网联调。",
+    "login/me/capabilities不在录制中，使用合成会话与能力引导；410触发是合成ApiFailure，恢复响应rawResponse未改写。",
+    "来源详情与checks录制带Web sourceContext；App按自身资源路径消费相同原始响应，不声称验证Web来源上下文授权。",
+    "授权访问响应使用原始access JSON，但下载流为本端固定75字节合成PNG；跨仓70字节图片仅核对材料回执和正式记录，不声称本端上传或读取了那两张图片。",
+    "四条Web专属查询（关联批量、巡检详情、两条总览）仅消费成功envelope；不声称App实现这些Web业务。",
+    "未连接MC62、相机或真实输入法；未安装设备、读取密钥、访问生产或共享环境、操作现有数据库，不计入原66项业务验收。"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "a3abf088-2bcd-4601-a2f9-b8ccde55a0ad",
+  "status": "COMPLETED",
+  "resultType": "HANDLED",
+  "version": 3,
+  "evidenceVersion": 7,
+  "reviewVersion": 1,
+  "createdAt": "2026-11-10T09:07:24.782Z",
+  "startedAt": "2026-11-10T09:22:03.716Z",
+  "completedAt": "2026-11-10T09:48:28.859Z",
+  "sourceCheckCount": 7,
+  "resolution": {
+    "actualHandledAt": null,
+    "actualHandler": {
+      "displayName": "李明（本地演示）",
+      "personKey": "worker_li_ming",
+      "subjectId": "10000000-0000-4000-8000-000000000001"
+    },
+    "completedAt": "2026-11-10T09:48:28.859Z",
+    "description": "MC62 本地联调：两张明确合成测试图，仅验证已处理流程。",
+    "id": "7f3f9efd-5a16-418c-81ec-3c0f4c5ac4d1",
+    "materials": [
+      {
+        "byteSize": 29314,
+        "materialId": "410ea838-0e85-4aa6-8779-796b32dcd7ad",
+        "mime": "image/png",
+        "originalName": "2bd88b5b-d6f1-4a7f-8c73-677851837cf6.image",
+        "position": 0,
+        "purpose": "RESOLUTION_PHOTO",
+        "sha256": "29dafd65e8e372410e29af9e11f8290e7c2464648cca59fb7f1d1a4a0781f705",
+        "source": "GALLERY"
+      },
+      {
+        "byteSize": 29862,
+        "materialId": "4d3ca0b3-2bda-414d-a52e-31aa78eddf10",
+        "mime": "image/png",
+        "originalName": "dbc76369-8139-4ba6-9472-c16a7a405591.image",
+        "position": 1,
+        "purpose": "RESOLUTION_PHOTO",
+        "sha256": "c42f590ba8644a4b30709583a3f36cf050a6da9c50f6c6471e017631aa520705",
+        "source": "GALLERY"
+      }
+    ],
+    "partsType": null,
+    "recordedBy": {
+      "displayName": "李明（本地演示）",
+      "personKey": "worker_li_ming",
+      "subjectId": "10000000-0000-4000-8000-000000000001"
+    },
+    "resultType": "HANDLED",
+    "sourceClient": "ANDROID_APP"
+  }
+}

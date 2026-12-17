@@ -1,0 +1,74 @@
+[
+  {
+    "text": "当前分支：已处理",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,36][462,46]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "处理说明",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,46][462,102]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "MC62 本地联调：两张明确合成测试图，仅验证已处理流程。",
+    "class": "android.widget.EditText",
+    "content-desc": "",
+    "bounds": "[18,102][462,224]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "图片 1 · 待上传\n相册选择 · 29314 字节",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,224][462,308]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "完整预览处理照片 1",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,470][462,548]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "移除此图",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,560][462,638]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "上传 / 查询本张照片",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,650][462,710]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "提交并完成",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,710][462,788]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]

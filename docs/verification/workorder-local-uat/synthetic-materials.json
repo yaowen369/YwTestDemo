@@ -1,0 +1,18 @@
+[
+  {
+    "clientMaterialId": "2bd88b5b-d6f1-4a7f-8c73-677851837cf6",
+    "materialId": "410ea838-0e85-4aa6-8779-796b32dcd7ad",
+    "sha256": "29dafd65e8e372410e29af9e11f8290e7c2464648cca59fb7f1d1a4a0781f705",
+    "byteSize": 29314,
+    "uploadState": "VERIFIED",
+    "branch": "HANDLED"
+  },
+  {
+    "clientMaterialId": "dbc76369-8139-4ba6-9472-c16a7a405591",
+    "materialId": "4d3ca0b3-2bda-414d-a52e-31aa78eddf10",
+    "sha256": "c42f590ba8644a4b30709583a3f36cf050a6da9c50f6c6471e017631aa520705",
+    "byteSize": 29862,
+    "uploadState": "VERIFIED",
+    "branch": "HANDLED"
+  }
+]

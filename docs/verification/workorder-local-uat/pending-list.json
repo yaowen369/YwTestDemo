@@ -1,0 +1,92 @@
+[
+  {
+    "text": "现场工单",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,54][462,122]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "已同步，当前输入和未提交材料保留",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,122][462,178]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "李明（本地演示）",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,178][462,237]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "范围：scope-a",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,237][462,293]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "待处理",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,305][462,383]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "处理中",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,395][462,473]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "已完成",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,485][462,563]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "刷新工单",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,575][462,653]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "共 1 单 · 第 1 页",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,653][462,709]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "WO-a3abf088-2bcd-4601-a2f9-b8ccde55a0ad · 待处理\n合成检查 6检查异常\n合成区域1",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,721][462,788]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]

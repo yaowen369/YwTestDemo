@@ -1,0 +1,92 @@
+[
+  {
+    "text": "现场工单",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,54][462,122]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "尚未配置巡检服务，请由管理员完成接入设置",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,122][462,178]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "接入设置（管理员）",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,178][462,237]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "仅需首次使用或更换环境时设置。普通登录无需重复填写。",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,237][462,321]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "调试版支持通过 USB 转发连接本机 HTTP 服务。",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,321][462,405]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "服务地址",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,405][462,461]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "http：、、@ap。0。0。@：@t0tm",
+    "class": "android.widget.EditText",
+    "content-desc": "",
+    "bounds": "[18,461][462,520]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "已登记客户端标识",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,520][462,576]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "",
+    "class": "android.widget.EditText",
+    "content-desc": "",
+    "bounds": "[18,576][462,633]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "保存接入设置",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,645][462,723]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]

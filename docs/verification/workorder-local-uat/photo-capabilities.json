@@ -1,0 +1,45 @@
+{
+  "scopeId": "scope-a",
+  "configurationVersion": 1,
+  "files": {
+    "compression": {
+      "configured": false,
+      "unit": "policy",
+      "value": null
+    },
+    "maxBytesPerFile": {
+      "configured": true,
+      "unit": "byte",
+      "value": 10485760
+    },
+    "maxConcurrentUploads": {
+      "configured": true,
+      "unit": "count",
+      "value": 2
+    },
+    "maxOriginalEvidencePerCheck": {
+      "configured": true,
+      "unit": "count",
+      "value": 1
+    },
+    "maxResolutionPhotos": {
+      "configured": true,
+      "unit": "count",
+      "value": 5
+    },
+    "mimeTypes": {
+      "configured": true,
+      "unit": "mime-type",
+      "value": [
+        "image/png",
+        "image/jpeg"
+      ]
+    }
+  },
+  "features": {
+    "inferenceV2": true,
+    "originalEvidenceUpload": true,
+    "resolutionPhotoUpload": true,
+    "workOrderCommands": true
+  }
+}

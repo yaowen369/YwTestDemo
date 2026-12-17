@@ -1,0 +1,101 @@
+[
+  {
+    "text": "查看处理与验收记录",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,36][462,42]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "重新核实工单 / 原操作",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,54][462,132]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "本机未提交草稿（只读）",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,132][462,191]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "已处理",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,203][462,281]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "排查无异常",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,293][462,371]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "需要配件",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,383][462,461]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "当前分支：已处理",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,461][462,520]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "处理说明",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,520][462,576]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "MC62 本地联调：两张明确合成测试图，仅验证已处理流程。",
+    "class": "android.widget.EditText",
+    "content-desc": "",
+    "bounds": "[18,576][462,698]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "false"
+  },
+  {
+    "text": "图片 1 · 已上传并验证\n相册选择 · 29314 字节",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,698][462,710]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "提交并完成",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,710][462,788]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "false"
+  }
+]

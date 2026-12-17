@@ -1,0 +1,94 @@
+{
+  "设备": {
+    "serial": "HMC62C230900492",
+    "model": "MC62",
+    "android": "13",
+    "api": 33,
+    "widthPixels": 480,
+    "heightPixels": 800,
+    "densityDpi": 240
+  },
+  "S2保留数据覆盖安装": "Success",
+  "S2首次安装时间保持": "2026-10-27 17:18:23",
+  "S2更新后ceDataInode": 598289,
+  "测试": {
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "Lint": {
+    "Error": 0,
+    "Warning": 19
+  },
+  "联调APK": {
+    "path": "/Users/yaowen/code/my_code/YwTestDemo/app/build/outputs/apk/debug/app-debug.apk",
+    "size": 3937329,
+    "sha256": "c7153329fa9a221d37fa4abf3927c468a1c92ece767aab5443a5b85528928636"
+  },
+  "S2冻结APK": "/Users/yaowen/code/my_code/YwTestDemo/app/build/outputs/apk/s2-final/app-debug.apk",
+  "连接": {
+    "baseUrl": "http://127.0.0.1:18086",
+    "clientId": "local-uat-android",
+    "scopeId": "scope-a",
+    "reverse": "tcp:18086 → tcp:18086"
+  },
+  "工单分配": "a3abf088-2bcd-4601-a2f9-b8ccde55a0ad，fixed-point-1",
+  "阶段": "本轮实机联调已完成：App专用单真实双图完成，Web代录结果与独立意见可读；新版列表自动加载通过；两张新单保持待处理，留给用户手工操作",
+  "联调保留数据覆盖安装": "Success",
+  "原输入法": "com.iflytek.inputmethod/.FlyIME",
+  "输入法恢复": "已恢复 com.iflytek.inputmethod/.FlyIME，并核实当前输入法ID",
+  "开始时间": "2026-11-10T09:22:03.716Z",
+  "完成时间": "2026-11-10T09:48:28.859Z",
+  "开始操作ID": "ada550cb-9386-490d-b200-a88a626dbd35",
+  "完成操作ID": "98a9b19c-282b-40dd-bcb7-1968f72aba60",
+  "正式结果": "COMPLETED / HANDLED；双图材料ID、顺序、SHA-256与专用合成源图一致",
+  "Web只读核验": {
+    "workOrderId": "e2a5a63a-a914-4638-ab6c-4af7db557e45",
+    "结果": "COMPLETED / PARTS_REQUIRED",
+    "配件": "本地联调专用门锁组件",
+    "实际处理人": "李明（本地演示）",
+    "录入人": "王飞（本地演示）",
+    "来源": "管理台代录",
+    "独立意见": "已在App读取，人工意见独立于正式完成结果",
+    "截图": [
+      "web-completed-order-top.png",
+      "web-completed-formal-result.png",
+      "web-completed-audit-top.png",
+      "web-completed-independent-opinion.png"
+    ]
+  },
+  "列表修正实机验证": {
+    "屏幕": "480×800 / 320dp",
+    "横排状态与首屏卡片": "通过，首屏同时显示两张完整卡片",
+    "授权后自动读取待处理": "通过，刷新会话并选择唯一范围后未手动刷新工单",
+    "证据": "revised-list-verification.json",
+    "大字体": "1.8倍字体通过本地UI测试，未计入实机人工验收"
+  },
+  "最终安装元数据": {
+    "versionCode": 5,
+    "versionName": "1.4",
+    "firstInstallTime": "2026-10-27 17:18:23",
+    "lastUpdateTime": "2026-11-10 17:40:20",
+    "ceDataInode": 598289,
+    "minSdk": 24,
+    "targetSdk": 33
+  },
+  "已安装APK哈希": "c7153329fa9a221d37fa4abf3927c468a1c92ece767aab5443a5b85528928636",
+  "已安装APK与交付文件一致": true,
+  "最终状态证据": "final-device-state.json",
+  "保留待处理工单": [
+    "3ba0a158-fad5-4339-af0a-52ba97289f94",
+    "9decaf2a-acf6-4abf-9c3f-250616aa64ed"
+  ],
+  "新单操作": "仅从列表读取；未开始、未完成",
+  "最终页面": "李明（本地演示） / 我的工单 → 待处理",
+  "最终截图": "final-pending-list.png",
+  "核验时间": "2026-11-10T18:00:15.761078+08:00",
+  "边界": "本轮定向实机联调和67项本地测试不替代原66项业务验收；真实相机、中文输入法人工输入等仍待用户验证",
+  "Git": {
+    "branch": "bwt_monitoring_demo",
+    "HEAD": "8183017053be6c22fc1df6642ae6c3befe5665ee",
+    "本轮暂存提交推送": false
+  }
+}

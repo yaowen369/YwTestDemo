@@ -1,0 +1,54 @@
+{
+  "恢复时间": "2026-11-11T09:47:23.569399+08:00",
+  "serial": "HMC62C230900492",
+  "连接状态": "device，已连接且已授权",
+  "USB映射": "UsbFfs tcp:18086 tcp:18086",
+  "服务地址": "http://127.0.0.1:18086",
+  "后台可用性依据": "后台负责对话已报告服务恢复；随后本App实际登录、授权和三种状态列表查询均成功",
+  "旧会话": "已失效，App提示授权需要重新核实，符合重启预期",
+  "登录": "使用已授权公开合成账号，经原App登录按钮恢复成功",
+  "登录辅助": "复用已安装androidTest包，仅执行现有单个登录辅助；未构建或安装",
+  "身份": "李明（本地演示）",
+  "scopeId": "scope-a",
+  "列表计数": {
+    "待处理": 2,
+    "处理中": 0,
+    "已完成": 2
+  },
+  "列表工单": [
+    {
+      "workOrderId": "3ba0a158-fad5-4339-af0a-52ba97289f94",
+      "status": "PENDING"
+    },
+    {
+      "workOrderId": "9decaf2a-acf6-4abf-9c3f-250616aa64ed",
+      "status": "PENDING"
+    },
+    {
+      "workOrderId": "a3abf088-2bcd-4601-a2f9-b8ccde55a0ad",
+      "status": "COMPLETED"
+    },
+    {
+      "workOrderId": "e2a5a63a-a914-4638-ab6c-4af7db557e45",
+      "status": "COMPLETED"
+    }
+  ],
+  "最终页面": "我的工单 → 待处理",
+  "当前焦点": "mCurrentFocus=Window{2d70302 u0 ywdemo.example.yaoxiaowen/ywdemo.example.yaoxiaowen.MainActivity}",
+  "安装元数据": {
+    "versionName": "1.4",
+    "firstInstallTime": "2026-10-27 17:18:23",
+    "lastUpdateTime": "2026-11-10 17:40:20",
+    "versionCode": 5,
+    "ceDataInode": 598289
+  },
+  "输入法ID": "com.iflytek.inputmethod/.FlyIME",
+  "本轮输入法变更": false,
+  "本轮重装升级清数据": false,
+  "本轮工单照片草稿写入操作": false,
+  "本轮业务代码变更": false,
+  "本轮完整测试重跑": false,
+  "本轮暂存提交推送": false,
+  "最终截图": "final-pending-list.png",
+  "检查范围": "仅恢复连接和登录并只读读取列表、范围；未打开照片、未修改工单或草稿，不构成新一轮业务验收"
+}

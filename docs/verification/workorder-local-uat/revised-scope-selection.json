@@ -1,0 +1,47 @@
+[
+  {
+    "text": "现场工单",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,54][462,122]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "会话已刷新，请重新核实范围",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,122][462,178]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "授权范围",
+    "class": "android.widget.TextView",
+    "content-desc": "",
+    "bounds": "[18,178][462,237]",
+    "clickable": "false",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "本地人工联调范围",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,249][462,327]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  },
+  {
+    "text": "退出登录并撤销会话",
+    "class": "android.widget.Button",
+    "content-desc": "",
+    "bounds": "[18,339][462,417]",
+    "clickable": "true",
+    "password": "false",
+    "enabled": "true"
+  }
+]
